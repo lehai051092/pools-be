@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: onsen-be-deployment
+  namespace: onsen-1467
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: onsen-be
+  template:
+    metadata:
+      labels:
+        app: onsen-be
+    spec:
+      imagePullSecrets:
+        - name: onsen-be-docker-login-secret
+      containers:
+        - name: onsen-be-container-dev
+          image: sun-k8s-private-registry.sun-asterisk.vn/onsen-1467-dev:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 1367
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: onsen-be-configmap
+            - secretRef:
+                name: onsen-be-secret
+
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

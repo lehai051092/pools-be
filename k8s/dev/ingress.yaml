@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: onsen-be-ingress
+  namespace: onsen-1467
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "500m"
+    nginx.ingress.kubernetes.io/websocket-services: "onsen-be-service"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: onsen-be.sun-asterisk.vn
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: onsen-be-service
+            port:
+              number: 1367

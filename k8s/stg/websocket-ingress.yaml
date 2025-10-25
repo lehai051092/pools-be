@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: onsen-be-websocket-ingress
+  namespace: onsen
+  annotations:
+    traefik.ingress.kubernetes.io/websocket: "true"
+    traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: demo.onsenpools.com
+      http:
+        paths:
+          - path: /socket.io
+            pathType: Prefix
+            backend:
+              service:
+                name: onsen-be-service
+                port:
+                  number: 1367
+  tls:
+    - hosts:
+        - demo.onsenpools.com
+      secretName: onsen-be-tls

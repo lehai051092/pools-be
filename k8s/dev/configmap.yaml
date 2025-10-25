@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: onsen-be-configmap
+  namespace: onsen-1467
+  labels:
+    app.kubernetes.io/name: onsen-be-configmap
+data:
+  NODE_ENV: "production"
+  POSTGRES_HOST: "10.0.1.42"
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: "onsen_dev"
+  POSTGRES_DB: "onsen"
+  JWT_ACCESS_TOKEN_EXPIRATION: "1h"
+  CORS_WHITELIST: "https://onsen-be.sun-asterisk.vn,https://onsen.sun-asterisk.vn,http://localhost:3000"
+  CRONJOB_ENABLED: "true"
+  API_BLOCKCHAIN_URL: "https://api.goldsky.com/api/public/project_clw8ynpvsq0qj01x5box985pq/subgraphs/onsen-uniswapv4/1.0.1/gn"
+  API_ETHERSCAN_URL: "https://api.etherscan.io/api"
+  API_ETHERSCAN_KEY_TOKEN: "CYKUWARB9DJ8U9DAX9YDJM1KDR7E52PWFQ"
+  ETH_ADDRESS: "0x0000000000000000000000000000000000000000"
+  USDC_ADDRESS: "0xde0267533B7e50eeF7fB78aF324df48d77f5fdFa"
+  NEXT_PUBLIC_UNI_LBP_ROUTER_SC: "0x4f0711B43aEa86f927c6A5CF4A7d14109057BF4f"
+  WEBSOCKET_TIMEOUT: "5000"

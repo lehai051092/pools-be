@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: onsen-be-deployment
+  namespace: onsen
+  labels:
+    app.kubernetes.io/name: onsen-be
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: onsen-be
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: onsen-be
+    spec:
+      imagePullSecrets:
+        - name: onsen-be-docker-login-secret
+      containers:
+        - name: onsen-be-container-stg
+          image: harbor.exploreblocks.io/tokemon/onsen-1467-stg:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 1367
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: onsen-be-configmap
+            - secretRef:
+                name: onsen-be-secret
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1024Mi
